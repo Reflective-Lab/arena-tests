@@ -3,6 +3,9 @@ set shell := ["zsh", "-cu"]
 # Run every quality dimension and print the scoreboard.
 default: report
 
+# Canonical CI aggregate (RP-CI-PARITY): CI runs exactly `just ci`.
+ci: fmt-check check lint test
+
 # Print the scoreboard for every default dimension.
 report:
     cargo run --quiet --bin arena -- report
@@ -24,6 +27,14 @@ contracts:
 build:
     cargo build --workspace --all-targets
 
+# Type-check the workspace.
+check:
+    cargo check --workspace --all-targets
+
+# Run the full test suite.
+test:
+    cargo test --workspace --all-targets
+
 # Run the arena-metrics unit tests (aggregation/Verdict invariants).
 test-metrics:
     cargo test -p arena-metrics --all-targets
@@ -34,8 +45,8 @@ lint:
 
 # Format check.
 fmt-check:
-    cargo fmt --check
+    cargo fmt --all -- --check
 
 # rustfmt in place.
 fmt:
-    cargo fmt
+    cargo fmt --all
