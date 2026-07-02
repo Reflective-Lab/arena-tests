@@ -51,16 +51,6 @@ checkout_reflective_repo manifold-adapters ../mosaic-extensions/manifold-adapter
 checkout_reflective_repo mnemos-knowledge ../mosaic-extensions/mnemos-knowledge
 checkout_reflective_repo prism-analytics ../mosaic-extensions/prism-analytics
 
-# Root coordination repo: cross-extension-smoke fixtures include applet
-# intent JSON from the root repo's KB via ../KB relative to this repo's
-# parent (include_str! follows the symlink).
-checkout_reflective_repo reflective ../_reflective-root
-kb_link="${workspace}/../KB"
-if [[ ! -e "$kb_link" ]]; then
-  echo "==> symlink KB -> _reflective-root/KB"
-  ln -s "_reflective-root/KB" "$kb_link"
-fi
-
 # Reflective-root siblings.
 checkout_reflective_repo atelier-showcase ../atelier-showcase
 checkout_reflective_repo runtime-runway ../runtime-runway
