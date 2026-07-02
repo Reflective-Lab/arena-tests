@@ -8,9 +8,12 @@
 use arena_intent_cases::{AppletIntentCase, applet_cases};
 use serde::Deserialize;
 
+// Vendored from the root repo's KB/02-product/applets/ (that repo is private,
+// so CI cannot reach it via a relative include). If the canonical manifests
+// change, re-copy them here — divergence fails these codec checks loudly.
 const APPLET_MANIFESTS: &[&str] = &[
-    include_str!("../../../../KB/02-product/applets/activate-subscription.intent.json"),
-    include_str!("../../../../KB/02-product/applets/refill-prepaid-ai-credits.intent.json"),
+    include_str!("fixtures/activate-subscription.intent.json"),
+    include_str!("fixtures/refill-prepaid-ai-credits.intent.json"),
 ];
 
 #[derive(Debug, Deserialize)]
