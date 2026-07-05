@@ -52,7 +52,7 @@ organism-intent           = { path = "../bedrock-platform/organism/crates/intent
 organism-planning         = { path = "../bedrock-platform/organism/crates/planning" }
 organism-runtime          = { path = "../bedrock-platform/organism/crates/runtime" }
 application-storage       = { path = "../bedrock-platform/helms/crates/application-storage" }
-helm-module-contracts     = { path = "../bedrock-platform/helms/crates/helm-module-contracts" }
+helm-module-contracts     = { path = "../bedrock-platform/helms/contracts/crates/helm-module-contracts" }
 helm-operator-control     = { path = "../bedrock-platform/helms/crates/helm-operator-control" }
 prio-agent-ops            = { path = "../bedrock-platform/helms/crates/prio-agent-ops" }
 arena-intent-cases        = { path = "crates/intent-cases" }
