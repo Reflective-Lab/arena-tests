@@ -54,7 +54,6 @@ organism-runtime          = { path = "../bedrock-platform/organism/crates/runtim
 application-storage       = { path = "../bedrock-platform/helms/crates/application-storage" }
 helm-module-contracts     = { path = "../bedrock-platform/helms/contracts/crates/helm-module-contracts" }
 helm-operator-control     = { path = "../bedrock-platform/helms/crates/helm-operator-control" }
-prio-agent-ops            = { path = "../bedrock-platform/helms/crates/prio-agent-ops" }
 arena-intent-cases        = { path = "crates/intent-cases" }
 arena-multi-user-consensus = { path = "crates/multi-user-consensus" }
 

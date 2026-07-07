@@ -19,7 +19,7 @@ use organism_planning::{
     FuzzyConsequent, FuzzyExpression, FuzzyInferenceSuggestor, FuzzyInferenceTrace, FuzzyRule,
     FuzzySet, FuzzySuggestorError, LinguisticVariable, MembershipFunction,
 };
-use prio_agent_ops::{
+use helm_module_contracts::operator_receipts::{
     AdapterReceiptStatus, EvidenceReadinessStatus, FuzzyDefuzzifiedScore, FuzzyMembership,
     FuzzyReadinessTrace, FuzzyRuleActivation, JobEvidenceStatus, JobReadinessPacket,
     JobReadinessPacketInput, JobVerdict,
