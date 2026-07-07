@@ -26,7 +26,6 @@ organism-intent    = { workspace = true }
 organism-pack      = { workspace = true }
 organism-planning  = { workspace = true }
 organism-runtime   = { workspace = true }
-prio-agent-ops     = { workspace = true }
 scenario-helm-coordination-headless = { workspace = true }
 serde              = { workspace = true }
 serde_json         = { workspace = true }
