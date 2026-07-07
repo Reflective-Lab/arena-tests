@@ -5,17 +5,17 @@
 
 use std::{collections::BTreeSet, sync::Arc};
 
-use application_storage::AppConfig;
 use helm_coordination_headless::{
     AGENT_COUNT, CROWD_USER_COUNTS, CoordinationEventKind, CrowdConsensusRun, DYNAMIC_USER_LIMIT,
     GateOutcome, HUMAN_COUNT, HeadlessCoordinationRun, ParticipantKind, StaticCoordinationFeed,
     dynamic_user_script, readiness_payload_hash, readiness_receipt_family, readiness_record_kind,
 };
 use helm_module_contracts::HelmModuleState;
-use helm_operator_control::{
+use helm_module_contracts::operator_receipts::{
     AdapterReceiptStatus, AuthorityEffect, EvidenceReadinessStatus, JobVerdict,
-    OperatorControlModule, OperatorLedgerRecordKind, ReceiptFamily,
+    OperatorLedgerRecordKind, ReceiptFamily,
 };
+use helm_operator_control::OperatorControlModule;
 use serde_json::Value;
 
 #[test]
@@ -260,7 +260,7 @@ fn atelier_headless_coordination_run_builds_live_helm_readiness() {
     assert_eq!(ledger_entry.domain_hint, snapshot.packet.domain_hint);
     assert_eq!(readiness_receipt_family(&snapshot), ReceiptFamily::Common);
 
-    let shell_module = OperatorControlModule::new(AppConfig::default());
+    let shell_module = OperatorControlModule::new();
     let shell_status = shell_module.readiness_status();
     assert_eq!(shell_module.module_state(), HelmModuleState::ShellDefault);
     assert_eq!(shell_status.state, HelmModuleState::ShellDefault);
@@ -279,7 +279,7 @@ fn atelier_headless_coordination_run_builds_live_helm_readiness() {
         HelmModuleState::ShellDefault
     );
 
-    let live_module = OperatorControlModule::new(AppConfig::default())
+    let live_module = OperatorControlModule::new()
         .with_live_readiness_feed(Arc::new(StaticCoordinationFeed::from_run(&first)));
     let live_status = live_module.readiness_status();
     assert_eq!(live_module.module_state(), HelmModuleState::Live);
