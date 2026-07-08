@@ -15,14 +15,14 @@ use std::collections::BTreeMap;
 
 use converge_kernel::{ContextState, Engine};
 use converge_pack::{Context, ContextKey, FactPayload};
-use organism_planning::{
-    FuzzyConsequent, FuzzyExpression, FuzzyInferenceSuggestor, FuzzyInferenceTrace, FuzzyRule,
-    FuzzySet, FuzzySuggestorError, LinguisticVariable, MembershipFunction,
-};
 use helm_module_contracts::operator_receipts::{
     AdapterReceiptStatus, EvidenceReadinessStatus, FuzzyDefuzzifiedScore, FuzzyMembership,
     FuzzyReadinessTrace, FuzzyRuleActivation, JobEvidenceStatus, JobReadinessPacket,
     JobReadinessPacketInput, JobVerdict,
+};
+use organism_planning::{
+    FuzzyConsequent, FuzzyExpression, FuzzyInferenceSuggestor, FuzzyInferenceTrace, FuzzyRule,
+    FuzzySet, FuzzySuggestorError, LinguisticVariable, MembershipFunction,
 };
 use prism::fuzzy::{
     DefuzzMethod, Domain, FuzzyInferenceOutput as PrismFuzzyInferenceOutput, MembershipDegree,
